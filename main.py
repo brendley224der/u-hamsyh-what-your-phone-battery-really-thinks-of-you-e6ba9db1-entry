@@ -30,6 +30,10 @@ def check_line(line: str) -> None:
     assert len(line.split()) <= 25, "line must be at most 25 words"
     assert line.endswith(".") and line.count(".") == 1, "one sentence only"
     assert 1 <= len(line.encode("utf-8")) <= 200, "must fit the gate"
+    # Revision after running the entry: keep both percentages and the
+    # closing image, the three anchors the joke is built on.
+    for anchor in ("3%", "0%", "two decorative rectangles"):
+        assert anchor in line, f"keep the {anchor} anchor"
 
 
 def main() -> None:
